@@ -148,10 +148,28 @@ h1 {
   transform: translateY(-1px);
 }
 
-/* 2026 現代版面：消除多餘滑桿、防止文字被截斷與跳行 */
+/* 2026 現代版面：消除多餘滑桿、防止文字被截斷與跳行、收斂頂部留白 */
 .quiz-shell {
   max-width: 900px;
   width: 100%;
+}
+
+.quiz-header {
+  flex-wrap: wrap !important;
+  align-items: center !important;
+  gap: 14px 20px !important;
+}
+
+.header-actions {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  align-items: center !important;
+  justify-content: flex-end !important;
+  gap: 8px !important;
+}
+
+.header-actions .tsy-theme-toggle {
+  margin-inline-start: 0 !important;
 }
 
 .table-wrap,
@@ -163,9 +181,21 @@ h1 {
 
 @media (max-width: 640px) {
   .header-actions {
+    width: 100% !important;
+    justify-content: flex-start !important;
     overflow-x: visible !important;
     flex-wrap: wrap !important;
     gap: 8px !important;
+  }
+  .mode-tabs {
+    display: grid !important;
+    grid-template-columns: repeat(auto-fit, minmax(98px, 1fr)) !important;
+    overflow-x: visible !important;
+    gap: 6px !important;
+  }
+  .mode-tab {
+    min-width: 0 !important;
+    width: 100% !important;
   }
 }
 
