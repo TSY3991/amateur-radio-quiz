@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://tsy3991.github.io/amateur-radio-quiz/sitemap.xml
