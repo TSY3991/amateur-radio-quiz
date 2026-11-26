@@ -26,6 +26,30 @@
   box-sizing: border-box;
 }
 
+html,
+body {
+  overflow-x: clip;
+  max-width: 100%;
+}
+
+a,
+button,
+input,
+select,
+summary,
+label {
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+button:active,
+.mode-tab:active,
+.option-row:active,
+.portal-link:active,
+.follow-link:active {
+  transform: scale(0.98);
+}
+
 [hidden] {
   display: none !important;
 }
@@ -151,7 +175,7 @@ h1 {
 /* 2026 現代版面：消除多餘滑桿、防止文字被截斷與跳行、收斂頂部留白 */
 .quiz-shell {
   max-width: 900px;
-  width: 100%;
+  width: min(100% - 24px, 900px);
 }
 
 .quiz-header {
@@ -1429,25 +1453,31 @@ h1 {
   }
 
   .mode-tabs {
-    display: flex;
-    overflow-x: auto;
-    overscroll-behavior-x: contain;
-    scrollbar-width: thin;
-    scroll-snap-type: x mandatory;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(96px, 1fr));
+    overflow-x: visible;
+    gap: 6px;
   }
 
   .mode-tab {
-    flex: 0 0 auto;
-    min-width: 104px;
-    scroll-snap-align: start;
+    min-width: 0;
+    width: 100%;
   }
 
   .quiz-shell {
-    padding-bottom: calc(112px + env(safe-area-inset-bottom));
+    width: min(100% - 20px, 900px);
+    padding-bottom: calc(148px + env(safe-area-inset-bottom));
   }
 
   .quiz-actions {
     bottom: calc(8px + env(safe-area-inset-bottom));
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    background: rgba(255, 253, 248, 0.98);
+  }
+
+  :root[data-theme="dark"] .quiz-actions {
+    background: rgba(25, 51, 54, 0.98);
   }
 
   .practice-checks label,
