@@ -581,7 +581,7 @@ function createQuestionFigure(question) {
 }
 
 function renderCurrentQuestionFigure(question) {
-  els.questionFigure.innerHTML = "";
+  els.questionFigure.replaceChildren();
   const figure = createQuestionFigure(question);
   els.questionFigure.hidden = !figure;
   if (figure) els.questionFigure.append(figure);
@@ -589,7 +589,7 @@ function renderCurrentQuestionFigure(question) {
 
 function resetFeedback(tone = "") {
   els.feedbackText.className = tone ? `feedback ${tone}` : "feedback";
-  els.feedbackText.innerHTML = "";
+  els.feedbackText.replaceChildren();
 }
 
 function setFeedbackText(text, tone = "") {
@@ -675,7 +675,7 @@ function showWrongBookPanel() {
 }
 
 function renderResultActions(isPracticeSession, wrongIds) {
-  els.resultActions.innerHTML = "";
+  els.resultActions.replaceChildren();
   if (!isPracticeSession) return;
 
   const reviewButton = document.createElement("button");
@@ -941,7 +941,7 @@ function updateProgress() {
     els.scoreText.textContent = "尚未交卷";
     els.scoreText.closest(".score-card")?.classList.add("score-pending");
     els.resultPanel.hidden = true;
-    els.resultActions.innerHTML = "";
+    els.resultActions.replaceChildren();
     return;
   }
 
@@ -1009,7 +1009,7 @@ function renderOptions(question) {
   const isPracticeReview = (state.mode === "practice" || state.mode === "wrongPractice") && selected;
   const shouldShowAnswer = state.submitted || isPracticeReview;
   const shouldHideSelectedWrong = isPracticeReview && selected !== question.answer;
-  els.optionsForm.innerHTML = "";
+  els.optionsForm.replaceChildren();
 
   question.options.forEach((option) => {
     const label = document.createElement("label");
@@ -1050,7 +1050,7 @@ function render() {
     els.categoryText.textContent = "-";
     els.historyRiskText.hidden = true;
     renderCurrentQuestionFigure(null);
-    els.optionsForm.innerHTML = "";
+    els.optionsForm.replaceChildren();
     setFeedbackText(state.mode === "practice" ? "可按全選恢復全部範圍，或勾選想練習的分類。" : "");
     updateProgress();
     return;
@@ -1078,7 +1078,7 @@ function render() {
 }
 
 function renderWrongBookStats(entries, sessions) {
-  els.wrongBookStats.innerHTML = "";
+  els.wrongBookStats.replaceChildren();
   const counts = entries.reduce((acc, entry) => {
     acc[entry.question.category] = (acc[entry.question.category] || 0) + 1;
     return acc;
@@ -1208,7 +1208,7 @@ function renderWrongBook() {
   els.scoreText.textContent = `錯題 ${entries.length} 題｜紀錄 ${sessions.length} 次`;
   els.startWrongPracticeButton.disabled = entries.length === 0;
   renderWrongBookStats(entries, sessions);
-  els.wrongBookList.innerHTML = "";
+  els.wrongBookList.replaceChildren();
 
   if (!entries.length && !sessions.length) {
     const empty = document.createElement("p");
@@ -1252,7 +1252,7 @@ function setupQuestionBankFilter() {
 }
 
 function renderBankRuleSummary() {
-  els.bankRuleSummary.innerHTML = "";
+  els.bankRuleSummary.replaceChildren();
 
   const details = document.createElement("details");
   details.className = "bank-rule-details";
@@ -1306,7 +1306,7 @@ function renderQuestionBank({ scrollToTop = false } = {}) {
   els.bankPageText.textContent = `第 ${state.bankPage} / ${totalPages} 頁`;
   els.bankPrevPageButton.disabled = state.bankPage <= 1;
   els.bankNextPageButton.disabled = state.bankPage >= totalPages;
-  els.questionBankList.innerHTML = "";
+  els.questionBankList.replaceChildren();
   saveBankView();
 
   if (!questions.length) {
@@ -1363,7 +1363,7 @@ function renderStats() {
   const passRate = examSessions.length ? Math.round((passedSessions / examSessions.length) * 100) : 0;
 
   els.scoreText.textContent = `累積 ${totalAnswered} 題｜答對率 ${accuracy}%`;
-  els.statsSummary.innerHTML = "";
+  els.statsSummary.replaceChildren();
 
   for (const [label, value] of [
     ["累積作答", `${totalAnswered} 題`],
@@ -1386,7 +1386,7 @@ function renderStats() {
 }
 
 function renderStatsCategories() {
-  els.statsCategoryList.innerHTML = "";
+  els.statsCategoryList.replaceChildren();
   const categories = Object.values(state.statsRecords.categories || {})
     .sort((a, b) => (b.wrong || 0) - (a.wrong || 0));
 
@@ -1415,7 +1415,7 @@ function renderStatsCategories() {
 }
 
 function renderRecentSessions() {
-  els.recentExamList.innerHTML = "";
+  els.recentExamList.replaceChildren();
   const sessions = (state.statsRecords.sessions || []).slice(0, 5);
 
   for (const session of sessions) {
